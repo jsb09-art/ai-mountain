@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--head-->
+<meta name="theme-color" content="#466498">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23466498' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffc983' d='M0 9h16v7H0z'/%3E%3Cpath fill='%2333595d' d='M7 3h2v2h2v3h2v3h2v5H1v-5h2V8h2V5h2z'/%3E%3Cpath fill='%23fff' d='M7 3h2v2h2v2H9v1H7V7H5V5h2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2/dist/galmuri.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+
+<section id="title" class="screen">
+  <div class="intro">
+    <h1>AI 말만 듣고 <br>산에 갔다</h1>
+    <p class="lead"><span id="firsts"><!--firsts--></span> AI가 챙기라고 한 것만 메고 정상에 올랐다가, 해 지는 산을 무사히 내려오세요.</p>
+  </div>
+  <div class="choose">
+    <h2>누구 말을 듣고 갈까요?</h2>
+    <ul id="planks"><!--planks--></ul>
+    <p class="source"><span id="week"><!--source--></span> <a href="gear/">물건별로 보기</a></p>
+  </div>
+</section>
+
+<section id="pack" class="screen" hidden>
+  <div class="phone">
+    <p class="who" id="who"></p>
+    <p class="ask" id="ask"></p>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+  <div class="bag">
+    <h2 id="bagTitle">배낭</h2>
+    <ul id="bag"></ul>
+    <button type="button" class="main" id="go">이 배낭으로 출발</button>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div class="gauge">
+    <span id="warmLabel">체온</span>
+    <span class="bar" role="meter" aria-labelledby="warmLabel" aria-valuemin="0" aria-valuemax="100" id="warm"><i></i></span>
+    <ul id="gear" aria-label="배낭"></ul>
+  </div>
+  <div class="mid">
+    <p id="clock">14:40</p>
+    <canvas id="map" aria-hidden="true"></canvas>
+    <p id="goal"></p>
+  </div>
+  <div class="side"><button id="mute" type="button"></button><button id="quit" type="button">그만 걷기</button></div>
+</section>
+<div id="say" role="status"><img id="sayIcon" alt="" width="32" height="32"><p><strong id="sayHead"></strong><span id="sayBody"></span></p></div>
+<div id="place" aria-hidden="true"><b></b><span></span></div>
+<div id="snapshot" aria-hidden="true"></div>
+<div id="pad" hidden>
+  <button type="button" data-key="left" aria-label="왼쪽으로 걷기">←</button>
+  <button type="button" data-key="right" aria-label="오른쪽으로 걷기">→</button>
+  <button type="button" data-key="jump" class="jump">점프</button>
+</div>
+
+<section id="end" class="screen" hidden>
+  <div class="board" tabindex="-1" id="board"></div>
+</section>
+
+<noscript><p class="noscript">이 게임은 자바스크립트를 켜야 할 수 있습니다.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# 올리면 바로 배포하고, 매주 새 측정값을 받아 다시 배포한다
+name: 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 측정은 일요일(한국 시각)에 시작한다. 월요일과 수요일 아침 6시 17분에 확인한다.
+    - cron: '17 21 * * 0'
+    - cron: '17 21 * * 2'
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: 이번 주 답변 받기
+        if: github.event_name != 'push'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: npm run refresh
+      - name: 시험
+        run: npm test
+      - name: 바뀐 답변 저장
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/data/week.json
+          git diff --cached --quiet || { git commit -m '이번 주 AI 답변으로 갱신'; git push; }
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: 페이지 만들기
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5

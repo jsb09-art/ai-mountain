@@ -1,0 +1,14 @@
+{
+  "name": "ai-mountain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI 말만 듣고 산에 갔다: GenRank.com API로 만드는 겨울 산행 게임",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "refresh": "node --env-file-if-exists=.env scripts/refresh.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
